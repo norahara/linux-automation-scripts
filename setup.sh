@@ -21,9 +21,6 @@ sudo apt install -y curl git ufw htop openssh-server
 
 echo "Serverga qanday ip manzil berasiz?"
 
-read ip
-#!/bin/bash
-
 # 1. Mavjud tarmoq interfeyslarini ko'rsatish
 echo "--- Mavjud tarmoq interfeyslari ---"
 ip -br link show | awk '{print $1}'
@@ -36,7 +33,7 @@ read -p "Gateway (shlyuz) manzilini kiriting (masalan, 192.168.1.1): " GATEWAY
 read -p "DNS serverni kiriting (masalan, 8.8.8.8, 1.1.1.1): " DNS_SERVERS
 
 # 3. Netplan fayli yo'lini aniqlash (Odatda 01-netcfg.yaml yoki 50-cloud-init.yaml)
-NETPLAN_FILE="/etc/netplan/50-cloud-init.yaml"
+NETPLAN_FILE=$(ls /etc/netplan/*.yaml | head -n 1)
 
 # 4. Eski faylni zaxiralash (Xavfsizlik uchun!)
 sudo cp $NETPLAN_FILE "${NETPLAN_FILE}.bak"
